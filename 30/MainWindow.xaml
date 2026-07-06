@@ -1,0 +1,159 @@
+<Window x:Class="StudentPerformanceCodeFirst.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Успеваемость студентов кафедры" Height="650" Width="1100">
+    <Window.Resources>
+        <Style x:Key="ToolbarButtonStyle" TargetType="Button">
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="MinWidth" Value="90"/>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Поиск студента" Command="{Binding OpenSearchCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+        </StackPanel>
+
+        <TabControl>
+            <TabItem Header="Кафедры">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Загрузить" Command="{Binding LoadCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                        <Button Content="Добавить" Command="{Binding AddDepartmentCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                        <Button Content="Удалить" Command="{Binding DeleteDepartmentCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                        <Button Content="Сохранить" Command="{Binding SaveCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding Departments}" SelectedItem="{Binding SelectedDepartment}"
+                              AutoGenerateColumns="False" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Id" Binding="{Binding Id}" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Название кафедры" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                            <DataGridTextColumn Header="Факультет" Binding="{Binding Faculty, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                            <DataGridTextColumn Header="ФИО заведующего" Binding="{Binding HeadFullName, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                            <DataGridTextColumn Header="Комната" Binding="{Binding RoomNumber, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Корпус" Binding="{Binding BuildingNumber, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Phone, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Кол-во преподавателей" Binding="{Binding TeachersCount, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Преподаватели">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Загрузить" Command="{Binding LoadCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                        <Button Content="Добавить" Command="{Binding AddTeacherCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                        <Button Content="Удалить" Command="{Binding DeleteTeacherCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                        <Button Content="Сохранить" Command="{Binding SaveCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding Teachers}" SelectedItem="{Binding SelectedTeacher}"
+                              AutoGenerateColumns="False" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Id" Binding="{Binding Id}" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Имя" Binding="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Отчество" Binding="{Binding MiddleName, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="DepartmentId" Binding="{Binding DepartmentId, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Год рождения" Binding="{Binding BirthYear, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Год работы" Binding="{Binding EmploymentYear, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Стаж" Binding="{Binding Experience, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Должность" Binding="{Binding Position, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Пол" Binding="{Binding Gender, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Адрес" Binding="{Binding Address, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Город" Binding="{Binding City, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Phone, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Студенты">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Загрузить" Command="{Binding LoadCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                        <Button Content="Добавить" Command="{Binding AddStudentCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                        <Button Content="Удалить" Command="{Binding DeleteStudentCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                        <Button Content="Сохранить" Command="{Binding SaveCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding Students}" SelectedItem="{Binding SelectedStudent}"
+                              AutoGenerateColumns="False" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Id" Binding="{Binding Id}" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Имя" Binding="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Отчество" Binding="{Binding MiddleName, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="DepartmentId" Binding="{Binding DepartmentId, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Год рождения" Binding="{Binding BirthYear, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Пол" Binding="{Binding Gender, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Адрес" Binding="{Binding Address, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                            <DataGridTextColumn Header="Город" Binding="{Binding City, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Телефон" Binding="{Binding Phone, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Дисциплины">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Загрузить" Command="{Binding LoadCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                        <Button Content="Добавить" Command="{Binding AddDisciplineCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                        <Button Content="Удалить" Command="{Binding DeleteDisciplineCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                        <Button Content="Сохранить" Command="{Binding SaveCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding Disciplines}" SelectedItem="{Binding SelectedDiscipline}"
+                              AutoGenerateColumns="False" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Id" Binding="{Binding Id}" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Название дисциплины" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+                            <DataGridTextColumn Header="DepartmentId" Binding="{Binding DepartmentId, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Кол-во часов" Binding="{Binding HoursCount, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Итоговый контроль" Binding="{Binding FinalControlType, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Ведомости">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Загрузить" Command="{Binding LoadCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                        <Button Content="Добавить" Command="{Binding AddGradeSheetCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                        <Button Content="Удалить" Command="{Binding DeleteGradeSheetCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                        <Button Content="Сохранить" Command="{Binding SaveCommand}" Style="{StaticResource ToolbarButtonStyle}"/>
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding GradeSheets}" SelectedItem="{Binding SelectedGradeSheet}"
+                              AutoGenerateColumns="False" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Id" Binding="{Binding Id}" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="TeacherId" Binding="{Binding TeacherId, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="DisciplineId" Binding="{Binding DisciplineId, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="StudentId" Binding="{Binding StudentId, UpdateSourceTrigger=PropertyChanged}"/>
+                            <DataGridTextColumn Header="Оценка" Binding="{Binding Grade, UpdateSourceTrigger=PropertyChanged}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Отчет">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                        <Button Content="Обновить отчет" Command="{Binding RefreshReportCommand}" Style="{StaticResource ToolbarButtonStyle}" MinWidth="120"/>
+                        <Button Content="Отчет в Word" Command="{Binding ExportWordReportCommand}" Style="{StaticResource ToolbarButtonStyle}" MinWidth="120"/>
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding ReportRows}" AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Студент" Binding="{Binding StudentFullName}" Width="*"/>
+                            <DataGridTextColumn Header="Кафедра студента" Binding="{Binding StudentDepartment}" Width="*"/>
+                            <DataGridTextColumn Header="Дисциплина" Binding="{Binding DisciplineName}" Width="*"/>
+                            <DataGridTextColumn Header="Преподаватель" Binding="{Binding TeacherFullName}" Width="*"/>
+                            <DataGridTextColumn Header="Оценка" Binding="{Binding Grade}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

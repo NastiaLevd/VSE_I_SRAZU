@@ -1,0 +1,31 @@
+LP31 - краткая инструкция запуска
+
+1. Скопировать папку LP31 с флешки на рабочий стол.
+2. Открыть LP31.csproj в Visual Studio 2022.
+3. Убедиться, что установлен workload "Разработка классических приложений .NET".
+4. Запустить проект.
+
+Приложение само попробует найти SQL Server в таком порядке:
+1) 419-010
+2) .\SQLEXPRESS
+3) (localdb)\MSSQLLocalDB
+
+База данных:
+StudentPerformanceDatabaseFirstDb
+
+Если база отсутствует, приложение само создаст ее из файла:
+Sql\CreateDatabase.sql
+
+Если нужно создать базу вручную:
+1. Запустить CreateDatabase.bat из папки проекта.
+2. Или открыть Sql\CreateDatabase.sql в SSMS и выполнить его на нужном сервере.
+
+Важно:
+- В SSMS смотреть базу надо на том же сервере, который используется на компьютере.
+- В аудитории это, скорее всего, 419-010.
+- На текущем компьютере это может быть .\SQLEXPRESS.
+
+Для показа Database First преподавателю команда scaffold:
+Scaffold-DbContext "Server=419-010;Database=StudentPerformanceDatabaseFirstDb;Trusted_Connection=True;TrustServerCertificate=True;" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models -Context AppDbContext -Force
+
+Если сервер другой, заменить Server=419-010 на нужное имя сервера.

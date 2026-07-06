@@ -1,0 +1,27 @@
+@page "{id:int}"
+@model DeleteCategoryModel
+@{
+    ViewData["Title"] = "Удалить категорию";
+}
+
+<h1>Удалить категорию</h1>
+
+@if (Model.ErrorMessage != "")
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<p>Вы действительно хотите удалить категорию?</p>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Название</th>
+        <td>@Model.Category.Name</td>
+    </tr>
+</table>
+
+<form method="post">
+    <input type="hidden" asp-for="Category.Id" />
+    <button class="btn btn-danger" type="submit">Удалить</button>
+    <a class="btn btn-secondary" asp-page="/Index">Назад</a>
+</form>

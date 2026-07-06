@@ -1,0 +1,126 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<h1>Аптека</h1>
+
+<p>
+    <a class="btn btn-primary" asp-page="/AddMedicine">Добавить лекарство</a>
+    <a class="btn btn-primary" asp-page="/AddCategory">Добавить категорию</a>
+    <a class="btn btn-primary" asp-page="/AddSupplier">Добавить поставщика</a>
+    <a class="btn btn-primary" asp-page="/AddSale">Добавить продажу</a>
+</p>
+
+<h2>Лекарства</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Номер</th>
+            <th>Название</th>
+            <th>Цена, руб.</th>
+            <th>Остаток</th>
+            <th>Категория</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var medicine in Model.Medicines)
+        {
+            <tr>
+                <td>@medicine.Id</td>
+                <td>@medicine.Name</td>
+                <td>@medicine.Price</td>
+                <td>@medicine.Quantity</td>
+                <td>@medicine.Category?.Name</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" asp-page="/EditMedicine" asp-route-id="@medicine.Id">Редактировать</a>
+                    <a class="btn btn-sm btn-danger" asp-page="/DeleteMedicine" asp-route-id="@medicine.Id">Удалить</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2>Категории</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Номер</th>
+            <th>Название</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var category in Model.Categories)
+        {
+            <tr>
+                <td>@category.Id</td>
+                <td>@category.Name</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" asp-page="/EditCategory" asp-route-id="@category.Id">Редактировать</a>
+                    <a class="btn btn-sm btn-danger" asp-page="/DeleteCategory" asp-route-id="@category.Id">Удалить</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2>Поставщики</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Номер</th>
+            <th>Название</th>
+            <th>Телефон</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var supplier in Model.Suppliers)
+        {
+            <tr>
+                <td>@supplier.Id</td>
+                <td>@supplier.Name</td>
+                <td>@supplier.Phone</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" asp-page="/EditSupplier" asp-route-id="@supplier.Id">Редактировать</a>
+                    <a class="btn btn-sm btn-danger" asp-page="/DeleteSupplier" asp-route-id="@supplier.Id">Удалить</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2>Продажи</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Номер</th>
+            <th>Лекарство</th>
+            <th>Количество</th>
+            <th>Дата</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var sale in Model.Sales)
+        {
+            <tr>
+                <td>@sale.Id</td>
+                <td>@sale.Medicine?.Name</td>
+                <td>@sale.Count</td>
+                <td>@sale.Date</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" asp-page="/EditSale" asp-route-id="@sale.Id">Редактировать</a>
+                    <a class="btn btn-sm btn-danger" asp-page="/DeleteSale" asp-route-id="@sale.Id">Удалить</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

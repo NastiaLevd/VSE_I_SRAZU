@@ -1,0 +1,39 @@
+@page "{id:int}"
+@model EditMedicineModel
+@{
+    ViewData["Title"] = "Редактировать лекарство";
+}
+
+<h1>Редактировать лекарство</h1>
+
+<form method="post">
+    <input type="hidden" asp-for="Medicine.Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Название</label>
+        <input class="form-control" asp-for="Medicine.Name" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Цена, руб.</label>
+        <input class="form-control" asp-for="Medicine.Price" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Остаток</label>
+        <input class="form-control" asp-for="Medicine.Quantity" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Категория</label>
+        <select class="form-control" asp-for="Medicine.CategoryId">
+            @foreach (var category in Model.Categories)
+            {
+                <option value="@category.Id">@category.Name</option>
+            }
+        </select>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Сохранить</button>
+    <a class="btn btn-secondary" asp-page="/Index">Назад</a>
+</form>

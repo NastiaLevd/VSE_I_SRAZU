@@ -1,0 +1,14 @@
+[2026-06-28 23:18:04.527] [00004F50] === Logging started ===
+[2026-06-28 23:18:04.533] [00004F50] Executing: dotnet  build SportManager.sln -c Debug --no-restore, PID: 20304, PPID: 24252
+[2026-06-28 23:18:04.534] [00004F50] IsElevated: False
+[2026-06-28 23:18:04.534] [00004F50] Is64BitProcess: True
+[2026-06-28 23:18:04.534] [00004F50] RebootPending: False
+[2026-06-28 23:18:04.534] [00004F50] ProcessorArchitecture: amd64
+[2026-06-28 23:18:04.534] [00004F50] HostArchitecture: x64
+[2026-06-28 23:18:04.534] [00004F50] SdkDirectory: 9.0.101
+[2026-06-28 23:18:04.534] [00004F50] VerifySignatures: False
+[2026-06-28 23:18:04.534] [00004F50] SDK feature band: 9.0.100
+[2026-06-28 23:18:05.695] [00004F50] Shutting down
+[2026-06-28 23:18:05.695] [00004F50] Shutdown completed.
+[2026-06-28 23:18:05.695] [00004F50] Restart required: False
+[2026-06-28 23:18:05.695] [00004F50] === Logging ended ===

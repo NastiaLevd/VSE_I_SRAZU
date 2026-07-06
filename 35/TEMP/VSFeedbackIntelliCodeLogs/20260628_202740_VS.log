@@ -1,0 +1,43 @@
+[2026-06-28 20:27:40.372 TraceSourceProvider I] Version: 2.2.2865.26072
+[2026-06-28 20:27:40.375 TraceSourceProvider V] Session: 49da6745-40e3-4a3e-b9f6-6352db1d9652
+[2026-06-28 20:27:40.377 VsSolutionEventHandler V] Deriving workspace identifier from path.
+[2026-06-28 20:27:40.378 VsInstancePaths V] Attempting to search for VS install path with assembly path of: 'C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\PublicAssemblies'
+[2026-06-28 20:27:40.378 TraceSourceProvider V] Using VS installation path 'C:\Program Files\Microsoft Visual Studio\2022\Community'
+[2026-06-28 20:27:40.380 TraceSourceProvider V] Setting 'CSharpRefactorings' is True
+[2026-06-28 20:27:40.380 TraceSourceProvider V] Setting 'ShowInlineDiffs' is True
+[2026-06-28 20:27:40.380 TraceSourceProvider V] Setting 'WholeLineCompletions' is True
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'IntelliSenseStars' is True
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'GaiaEnabled' is True
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'DisableSuggestingsWhileDebugging' is True
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'CommitGrayTextOnRightArrowKey' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'WholeLineCompletionDebounceRequests' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'WholeLineCompletionQueuePredictionAfterReturn' is True
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'HideGrayTextTip' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'SuggestionsLogging' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'OutputWindowLogging' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'IntentsQuickAction' is True
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'UseInlineDiffs' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'EnableDiffViewDefaultForIntents' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'EnableRenameIntent' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'EnableRemoveParameterIntent' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'ShowApplyAllInSecondaryOption' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'ShowTogglePreview' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'CopyPastePreview' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'RefactoringsPersistence' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'RefactoringsShowToolwindowGrouping' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'CopyPasteQuickAction' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'AdaptivePasteEnabled' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'IsNeuroSymbolicEnabled' is False
+[2026-06-28 20:27:40.381 TraceSourceProvider V] Setting 'IntelliCodeWholeLineCompletions' is True
+[2026-06-28 20:27:40.382 TraceSourceProvider V] Setting 'EnableCopilotInlineFix' is False
+[2026-06-28 20:27:40.382 TraceSourceProvider V] Setting 'AcceptWordOnCtrlRightArrowKey' is False
+[2026-06-28 20:27:40.382 TraceSourceProvider V] Setting 'AllowMultipleInlinePredictions' is False
+[2026-06-28 20:27:40.382 TraceSourceProvider V] Setting 'QueuePredictionsOnBackspace' is True
+[2026-06-28 20:27:40.382 TraceSourceProvider V] Setting 'CachePredictionsOnLine' is True
+[2026-06-28 20:27:40.382 TraceSourceProvider V] Setting 'PreviewTestMarginProvider' is False
+[2026-06-28 20:27:40.382 TraceSourceProvider V] Setting 'InlineCompletionsOnCtrlSpace' is False
+[2026-06-28 20:27:40.382 TraceSourceProvider V] Setting 'EnableArm64ModelService' is True
+[2026-06-28 20:27:40.382 TraceSourceProvider V] Setting 'TruncateTrailingBraces' is False
+[2026-06-28 20:27:40.382 TraceSourceProvider V] Setting 'HideTipOnLostFocus' is True
+[2026-06-28 20:27:40.382 TraceSourceProvider V] Setting 'LogDiagnosticsForInlineCompletions' is False
+[2026-06-28 20:27:40.382 TraceSourceProvider V] Setting 'FilterAllProposalsUsingDiagnostics

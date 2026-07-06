@@ -1,0 +1,14 @@
+[2026-06-28 23:59:39.466] [000035E8] === Logging started ===
+[2026-06-28 23:59:39.471] [000035E8] Executing: "C:\Program Files\dotnet\dotnet.exe" build "D:\CodexBuild\Лаба 35\PROJECT\SportManager.sln" -c Debug --no-restore, PID: 13800, PPID: 2516
+[2026-06-28 23:59:39.472] [000035E8] IsElevated: False
+[2026-06-28 23:59:39.472] [000035E8] Is64BitProcess: True
+[2026-06-28 23:59:39.472] [000035E8] RebootPending: False
+[2026-06-28 23:59:39.472] [000035E8] ProcessorArchitecture: amd64
+[2026-06-28 23:59:39.472] [000035E8] HostArchitecture: x64
+[2026-06-28 23:59:39.472] [000035E8] SdkDirectory: 9.0.101
+[2026-06-28 23:59:39.472] [000035E8] VerifySignatures: False
+[2026-06-28 23:59:39.472] [000035E8] SDK feature band: 9.0.100
+[2026-06-28 23:59:40.609] [000035E8] Shutting down
+[2026-06-28 23:59:40.610] [000035E8] Shutdown completed.
+[2026-06-28 23:59:40.610] [000035E8] Restart required: False
+[2026-06-28 23:59:40.610] [000035E8] === Logging ended ===

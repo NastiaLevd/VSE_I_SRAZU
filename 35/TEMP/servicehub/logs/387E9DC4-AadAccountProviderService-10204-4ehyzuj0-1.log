@@ -1,0 +1,15 @@
+﻿06/28/2026 23:27:47 RTZ 2 (зима) : Error : ******START MSAL DIAGNOSTICS******
+True MSAL 4.64.1.0 MSAL.NetCore .NET 8.0.10 Microsoft Windows 10.0.19045 [2026-06-28 20:27:47Z] [MSAL:0004]	WARNING	ReadAccountById:272	Account id is empty - account not found
+True MSAL 4.64.1.0 MSAL.NetCore .NET 8.0.10 Microsoft Windows 10.0.19045 [2026-06-28 20:27:47Z] [MSAL:0004]	WARNING	SetAuthorityUri:78	Initializing authority from URI 'https://login.microsoftonline.com/9188040d-6c67-4c5b-b112-36a304b66dad/' without authority type, defaulting to MsSts
+True MSAL 4.64.1.0 MSAL.NetCore .NET 8.0.10 Microsoft Windows 10.0.19045 [2026-06-28 20:27:47Z] [MSAL:0010]	WARNING	TryEnqueueMsaDeviceCredentialAcquisitionAndContinue:1049	MsaDeviceOperationProvider is not available. Not attempting to register the device.
+True MSAL 4.64.1.0 MSAL.NetCore .NET 8.0.10 Microsoft Windows 10.0.19045 [2026-06-28 20:27:47Z - 16386d36-1713-47e0-a8cb-5a6081202bd3] MSAL.NetCore.4.64.1.0.MsalClientException:
+	ErrorCode: json_parse_failed
+Microsoft.Identity.Client.MsalClientException: client info is null
+   at Microsoft.Identity.Client.Internal.Requests.Silent.SilentRequest.ExecuteAsync(CancellationToken cancellationToken)
+   at Microsoft.Identity.Client.Internal.Requests.RequestBase.<>c__DisplayClass11_1.<<RunAsync>b__1>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.Identity.Client.Utils.StopwatchService.MeasureCodeBlockAsync(Func`1 codeBlock)
+   at Microsoft.Identity.Client.Internal.Requests.RequestBase.RunAsync(CancellationToken cancellationToken)
+
+******END MSAL DIAGNOSTICS******
+06/28/2026 23:27:47 RTZ 2 (зима) : Error : AcquireTokenException: client info is null

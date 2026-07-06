@@ -1,0 +1,31 @@
+@page "{id:int}"
+@model DeleteMedicineModel
+@{
+    ViewData["Title"] = "Удалить лекарство";
+}
+
+<h1>Удалить лекарство</h1>
+
+@if (Model.ErrorMessage != "")
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<p>Вы действительно хотите удалить лекарство?</p>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Название</th>
+        <td>@Model.Medicine.Name</td>
+    </tr>
+    <tr>
+        <th>Категория</th>
+        <td>@Model.Medicine.Category?.Name</td>
+    </tr>
+</table>
+
+<form method="post">
+    <input type="hidden" asp-for="Medicine.Id" />
+    <button class="btn btn-danger" type="submit">Удалить</button>
+    <a class="btn btn-secondary" asp-page="/Index">Назад</a>
+</form>

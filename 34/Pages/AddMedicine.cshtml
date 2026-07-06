@@ -1,0 +1,63 @@
+@page
+@model AddMedicineModel
+@{
+    ViewData["Title"] = "Добавить лекарство";
+}
+
+<h1>Добавить лекарство</h1>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Название</label>
+        <input class="form-control" asp-for="Medicine.Name" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Цена, руб.</label>
+        <input class="form-control" asp-for="Medicine.Price" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Количество</label>
+        <input class="form-control" asp-for="Medicine.Quantity" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Категория</label>
+        <select class="form-control" asp-for="Medicine.CategoryId">
+            @foreach (var category in Model.Categories)
+            {
+                <option value="@category.Id">@category.Name</option>
+            }
+        </select>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Добавить</button>
+    <a class="btn btn-secondary" asp-page="/Index">Назад</a>
+</form>
+
+<h2 class="mt-4">Лекарства</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Номер</th>
+            <th>Название</th>
+            <th>Цена, руб.</th>
+            <th>Остаток</th>
+            <th>Категория</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var medicine in Model.Medicines)
+        {
+            <tr>
+                <td>@medicine.Id</td>
+                <td>@medicine.Name</td>
+                <td>@medicine.Price</td>
+                <td>@medicine.Quantity</td>
+                <td>@medicine.Category?.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>

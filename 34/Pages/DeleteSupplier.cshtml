@@ -1,0 +1,26 @@
+@page "{id:int}"
+@model DeleteSupplierModel
+@{
+    ViewData["Title"] = "Удалить поставщика";
+}
+
+<h1>Удалить поставщика</h1>
+
+<p>Вы действительно хотите удалить поставщика?</p>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Название</th>
+        <td>@Model.Supplier.Name</td>
+    </tr>
+    <tr>
+        <th>Телефон</th>
+        <td>@Model.Supplier.Phone</td>
+    </tr>
+</table>
+
+<form method="post">
+    <input type="hidden" asp-for="Supplier.Id" />
+    <button class="btn btn-danger" type="submit">Удалить</button>
+    <a class="btn btn-secondary" asp-page="/Index">Назад</a>
+</form>

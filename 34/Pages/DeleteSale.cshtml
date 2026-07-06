@@ -1,0 +1,30 @@
+@page "{id:int}"
+@model DeleteSaleModel
+@{
+    ViewData["Title"] = "Удалить продажу";
+}
+
+<h1>Удалить продажу</h1>
+
+<p>Вы действительно хотите удалить продажу?</p>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Лекарство</th>
+        <td>@Model.Sale.Medicine?.Name</td>
+    </tr>
+    <tr>
+        <th>Количество</th>
+        <td>@Model.Sale.Count</td>
+    </tr>
+    <tr>
+        <th>Дата</th>
+        <td>@Model.Sale.Date</td>
+    </tr>
+</table>
+
+<form method="post">
+    <input type="hidden" asp-for="Sale.Id" />
+    <button class="btn btn-danger" type="submit">Удалить</button>
+    <a class="btn btn-secondary" asp-page="/Index">Назад</a>
+</form>

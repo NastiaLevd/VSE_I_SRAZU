@@ -1,0 +1,56 @@
+@page
+@model AddSaleModel
+@{
+    ViewData["Title"] = "Добавить продажу";
+}
+
+<h1>Добавить продажу</h1>
+
+@if (Model.ErrorMessage != "")
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Лекарство</label>
+        <select class="form-control" asp-for="Sale.MedicineId">
+            @foreach (var medicine in Model.Medicines)
+            {
+                <option value="@medicine.Id">@medicine.Name (остаток: @medicine.Quantity)</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Количество</label>
+        <input class="form-control" asp-for="Sale.Count" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">Добавить</button>
+    <a class="btn btn-secondary" asp-page="/Index">Назад</a>
+</form>
+
+<h2 class="mt-4">Продажи</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Номер</th>
+            <th>Лекарство</th>
+            <th>Количество</th>
+            <th>Дата</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var sale in Model.Sales)
+        {
+            <tr>
+                <td>@sale.Id</td>
+                <td>@sale.Medicine?.Name</td>
+                <td>@sale.Count</td>
+                <td>@sale.Date</td>
+            </tr>
+        }
+    </tbody>
+</table>

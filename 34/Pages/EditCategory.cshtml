@@ -1,0 +1,19 @@
+@page "{id:int}"
+@model EditCategoryModel
+@{
+    ViewData["Title"] = "Редактировать категорию";
+}
+
+<h1>Редактировать категорию</h1>
+
+<form method="post">
+    <input type="hidden" asp-for="Category.Id" />
+
+    <div class="mb-3">
+        <label class="form-label">Название</label>
+        <input class="form-control" asp-for="Category.Name" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">Сохранить</button>
+    <a class="btn btn-secondary" asp-page="/Index">Назад</a>
+</form>
